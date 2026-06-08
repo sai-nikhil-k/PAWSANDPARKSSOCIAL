@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { format, parseISO } from 'date-fns'
 import { Calendar, Edit2, Footprints, PawPrint, Plus } from 'lucide-react'
 import { useAuthStore, useUIStore } from '@/store'
 import { useMyDogs } from '@/hooks/useProfile'
 import { useUserPosts } from '@/hooks/usePosts'
 import {
+  AddDogModal,
   AchievementBadge,
   DogProfileCard,
   PostImageGrid,
@@ -25,6 +27,8 @@ const ACHIEVEMENT_TIERS: Array<{ icon: AchievementIcon; label: string; threshold
 export default function ProfilePage() {
   const user          = useAuthStore((s) => s.user)
   const { showToast } = useUIStore()
+
+  const [isAddDogOpen, setIsAddDogOpen] = useState(false)
 
   const userId = user?.id ?? ''
 
@@ -172,7 +176,7 @@ export default function ProfilePage() {
             variant="ghost"
             size="sm"
             iconLeft={<Plus className="h-3.5 w-3.5" />}
-            onClick={() => showToast('Add dog coming soon', 'info')}
+            onClick={() => setIsAddDogOpen(true)}
           >
             Add Dog
           </Button>
@@ -211,7 +215,7 @@ export default function ProfilePage() {
               variant="secondary"
               size="sm"
               iconLeft={<Plus className="h-3.5 w-3.5" />}
-              onClick={() => showToast('Add dog coming soon', 'info')}
+              onClick={() => setIsAddDogOpen(true)}
             >
               Add Dog
             </Button>
@@ -241,6 +245,12 @@ export default function ProfilePage() {
         {/* PostImageGrid handles its own internal empty state */}
         {!isLoadingPosts && <PostImageGrid posts={userPosts} />}
       </section>
+
+      <AddDogModal
+        isOpen={isAddDogOpen}
+        onClose={() => setIsAddDogOpen(false)}
+        userId={userId}
+      />
     </div>
   )
 }

@@ -1,0 +1,45 @@
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+/* stylelint-disable-next-line at-rule-no-unknown */
+@tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  /* Scrollbar styling — minimal, terra-toned */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terra-outline-variant rounded-full;
+  }
+}
+
+@layer components {
+  /* Soft terra card shadow utility */
+  .card-shadow {
+    box-shadow: 0 4px 20px rgba(46, 50, 48, 0.06);
+  }
+
+  /* Focus ring — only appears on keyboard navigation, never on mouse click */
+  .focus-ring {
+    @apply outline-none;
+  }
+  .focus-ring:focus-visible {
+    @apply ring-2 ring-terra-primary/50 ring-offset-2 ring-offset-terra-background;
+  }
+}

@@ -1,3 +1,4 @@
+export { AddDogModal } from './AddDogModal'
 export { PostCard } from './PostCard'
 export { PostCardSkeleton } from './PostCardSkeleton'
 export { PostComposer } from './PostComposer'
